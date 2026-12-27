@@ -18,6 +18,8 @@ Play it in a browser: `cd game && python3 -m http.server 8000`, then open http:/
 
 ## Get the app
 
+On your phone or tablet, download `ClicketyClack.apk` from the [latest release](https://github.com/ryaan-anthony/clickety-clack/releases/latest) and open it.
+
 Every push builds an APK and plays it on a virtual phone and tablet: open the run under **Actions > Android** and download **ClicketyClack-apk**. Pushing a tag such as `v1.0` does the same and then publishes a release. To build it locally, run `./gradlew assembleRelease` in `android/`.
 
 `android/app/sideload.keystore` only signs builds for installing on your own devices, and its password is public. A Google Play release needs a separate private key that is never committed.
