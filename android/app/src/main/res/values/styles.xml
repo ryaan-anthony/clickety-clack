@@ -1,0 +1,9 @@
+<resources>
+    <color name="room">#F3C98F</color>
+    <color name="rug">#23607A</color>
+    <style name="Game" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/room</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

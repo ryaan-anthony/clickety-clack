@@ -10,7 +10,7 @@ const Snd=(()=>{
   const puff=(f,q,v,d,when=0)=>{if(!A)return;const t=A.currentTime+when,s=A.createBufferSource(),b=A.createBiquadFilter(),g=A.createGain();s.buffer=noise;b.type='bandpass';b.frequency.value=f;b.Q.value=q;env(g,t,v,.002,d);s.connect(b);b.connect(g);g.connect(out);s.start(t,Math.random());s.stop(t+d+.05);};
   // a knock on wood: a few short, inharmonic resonances plus the tap itself
   const wood=(p,v,when=0)=>{p*=.94+Math.random()*.12;tone(p,v*.5,.07,'sine',when);tone(p*2.71,v*.28,.04,'sine',when);tone(p*5.1,v*.12,.02,'sine',when);puff(p*3,1.2,v*.5,.025,when);};
-  return{go,wake:()=>A&&A.resume(),toggle(){on=!on;if(out)out.gain.value=on?.8:0;return on;},
+  return{go,sleep:()=>A&&A.suspend(),wake:()=>A&&A.resume(),toggle(){on=!on;if(out)out.gain.value=on?.8:0;return on;},
     clack:(v=.6,w=0)=>{wood(620,v,w);wood(880,v*.5,w+.035);},click:()=>wood(1100,.4),
     no:()=>{wood(240,.6);wood(200,.6,.09);},
     joint(sp){const t=performance.now();if(t-last<55)return;last=t;wood(430,Math.min(.4,.08+sp*.011));},

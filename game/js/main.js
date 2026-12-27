@@ -289,7 +289,8 @@ function start(saved){
   }
   setList(l);if(okSave&&saved.c)try{trains.load(saved.c);}catch(e){}
   clampV();size();pickNext(l[l.length-1]);for(const p of l)p.anim=1;hand=okSave?0:1;setMode(okSave&&saved.m==='play'?'play':'build');if(!okSave)hand=1;home={...view};intro=okSave?1:1.35;
-  addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden){try{localStorage.setItem(SAVE,JSON.stringify(state()));}catch(e){}Snd.rolling(0);}});
+  addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden){try{localStorage.setItem(SAVE,JSON.stringify(state()));}catch(e){}Snd.sleep();}else{last=0;rend.shadowMap.needsUpdate=true;Snd.wake();}});
+  cv.addEventListener('webglcontextrestored',()=>{dirty=true;});
   window.claude?.hot?.snapshot?.(state);
   G={...G,track,trains,view,state,tick,scr,lay,join,undo,setMode,addCar,setList,trackG,render:()=>rend.render(scene,cam),get active(){return active;},set active(p){active=p;dirty=true;},get mode(){return mode;},get sel(){return sel;},get act(){return act;}};
   requestAnimationFrame(frame);$('load').style.opacity=0;setTimeout(()=>$('load').remove(),450);
