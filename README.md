@@ -11,7 +11,7 @@ Play it in a browser: `cd game && python3 -m http.server 8000`, then open http:/
 - `game/js/sound.js` – synthesised sounds
 - `game/js/main.js` – touch, camera, build and play modes
 - `game/lib/three.min.js` – three.js r160 (MIT), bundled so the game works offline
-- `test/` – touch and physics checks in headless Chrome (needs Playwright for Python): `gestures.py`, `play.py`, `stress.py`. Screenshots go to `test/shots/`.
+- `test/` – touch and physics checks in headless Chrome (needs Playwright for Python): `gestures.py`, `buttons.py`, `play.py`, `stress.py`. Screenshots go to `test/shots/`.
 - `android/` – a small full-screen app around `game/`
 - `tools/` – the virtual-device play test, and the icon drawn from the game's own models
 - `store/` – artwork for a store listing

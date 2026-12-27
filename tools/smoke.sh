@@ -32,5 +32,6 @@ adb shell input keyevent HOME; sleep 3; start; sleep 8; snap 5-resumed; alive re
 adb shell input keyevent HOME; sleep 2; adb shell am force-stop $P; sleep 2; start; sleep 40; snap 6-restarted   # the railway must come back
 alive restart
 report
-if grep -E "FATAL EXCEPTION|Uncaught" shots/logcat.txt | grep -E "chromium|AndroidRuntime"; then fail "error in the game"; fi
+PID=$(adb shell pidof $P | tr -d '\r')
+if grep -E "^[0-9-]+ [0-9:.]+ +$PID " shots/logcat.txt | grep -E "FATAL EXCEPTION|Uncaught" || grep -A1 "FATAL EXCEPTION" shots/logcat.txt | grep "Process: $P"; then fail "error in the game"; fi
 python3 tools/check_shots.py

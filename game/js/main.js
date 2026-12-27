@@ -196,7 +196,7 @@ function start(saved){
     if(a.m==='car'){if(trains.held)letGo(p,a);else if(tap){const c=a.car;trains.tap(c);if(c.run)follow=c;}}
   }
   function up(e){const p=P.get(e.pointerId);if(!p)return;P.delete(p.id);
-    if(p.k==='tile'&&!act&&p.far<12&&e.type==='pointerup'){p.el.click2();return;}
+    if(p.k==='tile'&&!act&&p.far<20&&e.type==='pointerup'){p.el.click2();return;}
     if(act&&(act.id===p.id||act.a===p||act.b===p))finish(p,e.type==='pointercancel');}
   cv.addEventListener('pointerdown',down);addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{e.preventDefault();view.d*=Math.exp(e.deltaY*.001);clampV();},{passive:false});addEventListener('contextmenu',e=>e.preventDefault());
@@ -239,11 +239,17 @@ function start(saved){
     ends.visible=ring.visible=m==='build';if(m==='play'&&!trains.cars.length&&track.list.length)for(const k of['steam','coach','gems'])addCar(k);
     if(m==='build'){for(const s of trains.sets)s.v=0;if(!active)pickNext({ports:[]});}dirty=true;later();
   }
-  $('mode').onclick=()=>{Snd.go();Snd.clack(.8);setMode(mode==='build'?'play':'build');};
-  $('undo').onclick=()=>{Snd.go();undo();};$('turn').onclick=turn;$('del').onclick=del;
-  $('snd').onclick=()=>{Snd.go();$('sndw').style.display=Snd.toggle()?'':'none';};
-  $('tidy').onclick=()=>$('ask').classList.add('on');$('no').onclick=()=>$('ask').classList.remove('on');
-  $('yes').onclick=()=>{$('ask').classList.remove('on');for(const c of trains.cars)trains.drop(c);trains.last=null;if(mode==='build'){push();setList([]);active=null;}dirty=true;later();Snd.clack();};
+  // A small hand presses long and wobbles, which a browser click ignores: count any press that ends on or near the button
+  const press=(id,fn)=>{const b=$(id);let on=null;
+    b.addEventListener('pointerdown',e=>{if(!e.button)on=e.pointerId;});
+    b.addEventListener('pointercancel',()=>on=null);
+    b.addEventListener('pointerup',e=>{const r=b.getBoundingClientRect(),m=22;if(on===e.pointerId&&!b.disabled&&e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m)fn();on=null;});
+    b.addEventListener('click',e=>{if(e.detail===0)fn();});}; // keyboard
+  press('mode',()=>{Snd.go();Snd.clack(.8);setMode(mode==='build'?'play':'build');});
+  press('undo',()=>{Snd.go();undo();});press('turn',turn);press('del',del);
+  press('snd',()=>{Snd.go();$('sndw').style.display=Snd.toggle()?'':'none';});
+  press('tidy',()=>$('ask').classList.add('on'));press('no',()=>$('ask').classList.remove('on'));
+  press('yes',()=>{$('ask').classList.remove('on');for(const c of trains.cars)trains.drop(c);trains.last=null;if(mode==='build'){push();setList([]);active=null;}dirty=true;later();Snd.clack();});
   // ---- frame ----
   let swWas='',intro=0,hand=0,last=0,acc=0,T=0,slow=0,fr=0,puffT=0;
   function tick(dt){
