@@ -60,4 +60,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: ClicketyClack-apk }
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "$GITHUB_REF_NAME" ClicketyClack.apk --repo "$GITHUB_REPOSITORY" --title "Clickety Clack $GITHUB_REF_NAME" --notes "Download ClicketyClack.apk on an Android phone or tablet (Android 8 or newer) and open it to install. Works offline and asks for no permissions."
+        run: |
+          # a release made on the GitHub site already exists here and only needs the app; a pushed tag needs both
+          gh release upload "$GITHUB_REF_NAME" ClicketyClack.apk --clobber --repo "$GITHUB_REPOSITORY" ||
+          gh release create "$GITHUB_REF_NAME" ClicketyClack.apk --repo "$GITHUB_REPOSITORY" --title "Clickety Clack $GITHUB_REF_NAME" --notes "Download ClicketyClack.apk on an Android phone or tablet (Android 8 or newer) and open it to install. Works offline and asks for no permissions."
