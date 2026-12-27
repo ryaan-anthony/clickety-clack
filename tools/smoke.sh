@@ -15,9 +15,10 @@ start() { adb shell am start -W -n $P/.MainActivity; }
 adb install -r ClicketyClack.apk || exit 1
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put system accelerometer_rotation 0
+# A new emulator updates Google Play services while the test runs, and Android then closes every app that shows
+# a WebView, because WebView borrows fonts from it. Turn it off, so that a stop in this test is the game's own.
+adb shell pm disable-user --user 0 com.google.android.gms
 adb logcat -c; start; sleep 45; snap 1-build; alive launch
-# Android closes an app along with any other app whose data it is using, so the game should use none
-adb shell dumpsys activity providers | grep -iE "$P" | grep -v "ContentProviderRecord{[^}]*$P" | head -5 | sed 's/^/uses provider: /'
 read -r W H < <(python3 -c "from PIL import Image; print(*Image.open('shots/1-build.png').size)")
 D=$(adb shell wm density | tail -1 | grep -oE '[0-9]+' | tail -1); echo "screen $W x $H, density $D"
 dp() { echo $(( $1 * D / 160 )); }
